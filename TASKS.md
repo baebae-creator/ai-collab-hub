@@ -21,7 +21,7 @@
 | **G6** | 정부지원사업 및 대회 수상 | 2027 「모두의 창업」 공고 전 사업자등록 보류 · 「AI 불씨」·LangChain·데이콘 DAKER·Twilio 진행 중 | 사업계획서·피치덱 구조화 → 공고 분석 |
 | **G7** | SNS 채널 성장 및 콘텐츠 자동화 | 퓨처노트·살롱노트 매일 2편 · 블랜더 · X · `Reels-` MCP 파이프라인 운영 중 | 훅/카피 A/B 테스트 → 블랜더 시리즈 기획 → 책·앱 유입 CTA 개선 |
 | **G8** | OFF · 시험 학습 앱 3종 정식 출시 | 12명×14일 비공개 테스트 충족 완료(12/23경 정식 출시 예정) | Play Console 정식 출시 전환·심사 대응 → ASO·초기 유입 동선 점검 |
-| **G9** | MCP 제품화 및 공식 Registry 등재 트랙 (gurupick-mcp → appops-mcp → BidBrake · Reels- MCP) | `gurupick-mcp` v0.1 완료·공개 저장소 생성 · `appops-mcp` v0.1 완료·공개 저장소 생성(23도구·pytest 121 passed) · `BidBrake`(`bidbrake-mcp`) v0.1 완료·공개 저장소 생성(18도구·pytest 76 passed) · `Reels-` MCP 오픈코어 분리 확정(D-11)·T-57 착수 | gurupick-mcp v0.5→v1.0 → appops-mcp v0.5→v1.0 → BidBrake v0.5 → Reels- MCP 오픈코어 분리(`interview-reels-mcp`)·Registry |
+| **G9** | MCP 제품화 및 공식 Registry 등재 트랙 (gurupick-mcp → appops-mcp → BidBrake · Reels- MCP · TalkBridge) | `gurupick-mcp` v0.1 완료·공개 저장소 생성 · `appops-mcp` v0.1 완료·공개 저장소 생성(23도구·pytest 121 passed) · `BidBrake`(`bidbrake-mcp`) v0.1 완료·공개 저장소 생성(18도구·pytest 76 passed) · `Reels-` MCP 오픈코어 분리(`interview-reels-mcp`) 완료(T-57, pytest 45 passed) · `talkbridge-mcp` v0.1 완료·공개 저장소 생성(20도구·pytest 91 passed) · 모바일 앱 `talkbridge-app`(Expo) 착수 · D-09 가격 기준 확정 | gurupick-mcp v0.5→v1.0 → appops-mcp v0.5→v1.0 → BidBrake v0.5 → `talkbridge-app` MVP → Pro·Registry 등재 |
 
 ---
 
@@ -203,7 +203,7 @@
 
 ---
 
-## G9. MCP 제품화 및 공식 Registry 등재 트랙 (gurupick-mcp → appops-mcp → BidBrake · Reels- MCP)
+## G9. MCP 제품화 및 공식 Registry 등재 트랙 (gurupick-mcp → appops-mcp → BidBrake · Reels- MCP · TalkBridge)
 
 **현재 상태 (2026-12-19)**
 - 통합 설계서 작성 완료 — 3종 비교표, MCP별 아키텍처·도구 목록(총 47개: 16+16+15)·필요 API/키·안전 게이트·수익화 모델·`3번→5번→2번` 로드맵. 여기에 **`Reels-` MCP(`interview-reels-mcp`)**가 4번째 제품화 라인업으로 합류.
@@ -211,7 +211,9 @@
 - **2순위 `appops-mcp`**(앱스토어 운영·ASO MCP): Google Play Developer API(리뷰·트랙·테스터·등록정보) + Play Developer Reporting API(크래시·ANR) + App Store Connect(Apple Developer 승인 후) + ASO 키워드 순위 추적. **1차 구현 완료** — 23개 도구, `pytest` **121 passed**, 통합 설계서 + 뮤즈 `T-55` ASO 키트 반영, GitHub 공개 저장소 **`baebae-creator/appops-mcp`** 생성·푸시(2026-12-19). 운영 중 6개 앱(구루픽·볼트가드·OFF·시험앱 3종)에 먼저 쓰고 1인 개발자 대상 SaaS.
 - **3순위 `BidBrake`(`bidbrake-mcp`, 구 코드명 `adguard-mcp`)**(광고·ROAS 자동 관리 MCP): 네이버 검색광고·Meta Marketing API·Google Ads API 통합. ROAS 하한선 자동 OFF·고성과 예산 증액·일일 리포트 + 드라이런 기본·예산 상한 가드·승인 모드. **공개명 `BidBrake`(`bidbrake-mcp`) 확정(D-07, 2026-12-19)** — 뮤즈 `T-56` 후보 1순위 채택, 문서·태스크 표기부터 BidBrake로 통일. **v0.1 1차 구현·공개 완료(2026-12-19)** — 도구 18개, `pytest` **76 passed**, GitHub 공개 저장소 **`baebae-creator/bidbrake-mcp`** 생성·푸시(초기 커밋 `61e4a43`, topics: advertising·roas·mcp-server·python·bidbrake).
 - **뮤즈 `T-54`~`T-56` 수령 완료(2026-12-19)** — `deliverables/muse_t54_t56/mcp3/`에서 확인(`t54-gurupick-listing`·`t55-appops-aso-kit`·`t56-adguard-naming`). `T-54`는 `gurupick-mcp` 공개 푸시에 반영 중, `T-55`는 `appops-mcp` 1차 입력으로 반영 중, `T-56` 1순위 BidBrake 채택.
-- **`Reels-` MCP(`interview-reels-mcp`) 합류** — 기존 6종 핵심 도구(9:16 매거진 클립 변환 + YouTube·Instagram·Threads 공식 API 멀티 업로더) 기반. `baebae-creator/Reels-` 저장소는 **현재 비공개** → **`D-11` 확정(2026-12-19): 오픈코어 분리 공개(`interview-reels-mcp`)** — `T-57` [IN PROGRESS]로 핵심 도구만 추려 공개 저장소 분리 착수, 이어서 공식 MCP Registry(`server.json`) 등재·영문 `README_EN.md` 정비·월 $10~$19 오픈코어/호스팅 SaaS 제품화를 진행(G9-B).
+- **`Reels-` MCP(`interview-reels-mcp`) 합류** — 기존 6종 핵심 도구(9:16 매거진 클립 변환 + YouTube·Instagram·Threads 공식 API 멀티 업로더) 기반. `baebae-creator/Reels-` 저장소는 **현재 비공개** → **`D-11` 확정(2026-12-19): 오픈코어 분리 공개(`interview-reels-mcp`)** — `T-57` **완료(2026-12-19)**: 공개 저장소 **`baebae-creator/interview-reels-mcp`** 생성·푸시(초기 커밋 `9d92bfa`, `pytest` **45 passed**) — https://github.com/baebae-creator/interview-reels-mcp. 이어서 공식 MCP Registry(`server.json`) 등재·영문 `README_EN.md` 정비·월 $5~$19 오픈코어/호스팅 SaaS 제품화를 진행(G9-B).
+- **`TalkBridge`(`talkbridge-mcp`) 합류** — 판매자·영업자·컨설턴트용 X(트위터) API v2 + LINE Messaging API 세일즈 대화 MCP. **1차 구현·공개 완료(2026-12-19)** — 도구 **20개**(상태·조회 4 + 자동응답·운영 10 + 약속·캘린더·보고서 6), `pytest` **91 passed**, GitHub 공개 저장소 **`baebae-creator/talkbridge-mcp`** 생성·푸시(초기 커밋 `883f834`, topics: mcp-server·python·x-api·line-bot·sales-automation·talkbridge) — https://github.com/baebae-creator/talkbridge-mcp. `charming` 꼬시는 세일즈 톤 → 약속 성사 → `.ics`/Google Calendar 등록 → 대화 요약 보고서, 드라이런 기본(`TALKBRIDGE_ENABLE_LIVE=0`)·PII/금칙어 마스킹·에스컬레이션·루프 가드·X 일일 비용 상한·킬 스위치·랜덤 지연. **모바일 앱 `talkbridge-app`(Expo React Native + TypeScript) MVP 착수(2026-12-19)** — 초정밀 API 연결 마법사·말투 프리셋 4종·약속 목표/장소·캘린더/보고서·인박스/가드(G9-C).
+- **`D-09` 가격 기준 확정(2026-12-19)**: **저가 오픈코어 Pro (월 $5~$19, Lemon Squeezy/Gumroad 라이선스 키 + 클라우드 호스팅)** — G9 Pro·호스팅 제품 공통 가격 축.
 - 원칙: 기본 Dry-run, 실 API는 `*_ENABLE_LIVE=1` + `confirm=true` 둘 다 있어야만. 키·개인정보는 저장소에 절대 커밋하지 않는다.
 
 **분업 태스크**
@@ -230,19 +232,28 @@
 | T-54 | `gurupick-mcp` 등재 문안·영문 README·`server.json` 설명 최적화(검색 키워드) | 뮤즈(Muse) | [DONE] | `muse/gurupick-mcp-listing` | ✅ 2026-12-19 수령: `deliverables/muse_t54_t56/mcp3/t54-gurupick-listing/` — `gurupick-mcp` 공개 푸시에 반영 중 |
 | T-55 | 6개 앱 ASO 키워드 세트·스토어 등록정보 점검표(금지 표현 제거, appops-mcp 감사 입력용) | 뮤즈(Muse) | [DONE] | `muse/appops-aso-kit` | ✅ 2026-12-19 수령: `t55-appops-aso-kit/`(keywords.csv·점검표·금지 표현·audit 스키마) — `appops-mcp` 1차 입력으로 반영 중 |
 | T-56 | `adguard-mcp` 공개 제품명·가격표·랜딩 카피 초안(AdGuard 상표 충돌 회피) | 뮤즈(Muse) | [DONE] | `muse/adguard-naming` | ✅ 2026-12-19 수령: `t56-adguard-naming/` → 1순위 **BidBrake** 채택, D-07 확정 |
-| T-57 | `Reels-` MCP 공개 경량화·오픈코어 분리 — 현재 비공개인 `baebae-creator/Reels-`에서 핵심 도구(9:16 매거진 클립 변환 + YouTube·IG·Threads 멀티 업로더)만 추려 공개 저장소 후보로 분리(토큰·채널 프로필·운영 스크립트 제외) | 피클(배츄) | [IN PROGRESS] | `pickle/reels-mcp-opencore` | D-11 확정(오픈코어 분리 공개·`interview-reels-mcp`) · 공개 범위·시크릿 제외 검증 |
+| T-57 | `Reels-` MCP 공개 경량화·오픈코어 분리 — 현재 비공개인 `baebae-creator/Reels-`에서 핵심 도구(9:16 매거진 클립 변환 + YouTube·IG·Threads 멀티 업로더)만 추려 공개 저장소 후보로 분리(토큰·채널 프로필·운영 스크립트 제외) | 피클(배츄) | [DONE] | `pickle/reels-mcp-opencore` | ✅ 2026-12-19: 공개 저장소 **https://github.com/baebae-creator/interview-reels-mcp** 생성·푸시(초기 커밋 `9d92bfa`) · `pytest` **45 passed** · 공개 범위·시크릿 제외 검증 |
 | T-58 | `Reels-` MCP 공식 MCP Registry 등재 — `server.json`(네임스페이스 `io.github.baebae-creator/…`) 작성, `validate`·`publish`, 패키지명 `interview-reels-mcp`·콘솔 스크립트 정합 | 피클(배츄) | [TODO] | `pickle/reels-mcp-registry` | Registry 등재 확인 |
 | T-59 | `Reels-` MCP 영문 `README_EN.md` 정비 — 설치 요구사항(Python 3.10+·ffmpeg), 핵심 도구 6종, Claude Desktop 연결, YouTube·Instagram·Threads OAuth, 토큰 로컬 저장 안내 | 뮤즈(Muse) | [TODO] | `muse/reels-mcp-readme-en` | `README_EN.md` PR |
-| T-60 | `Reels-` MCP 월 $10~$19 오픈코어/호스팅 SaaS 제품화 — 무료 셀프 호스팅(오픈코어) + 호스팅 Pro $10(월 30~60편·브랜드 1개)·$19(무제한·다계정), 라이선스 키·사용량 계량·결제 웹훅·랜딩 카피 | 피클(배츄) | [TODO] | `pickle/reels-mcp-saas` | 요금제·기능 게이트 테스트, 결제 1회 왕복 |
+| T-60 | `Reels-` MCP 월 $5~$19 오픈코어/호스팅 SaaS 제품화(D-09 확정: 저가 오픈코어 Pro · Lemon Squeezy/Gumroad 라이선스 키 + 클라우드 호스팅) — 무료 셀프 호스팅(오픈코어) + 호스팅 Pro(월 30~60편·브랜드 1개 / 무제한·다계정), 라이선스 키·사용량 계량·결제 웹훅·랜딩 카피 | 피클(배츄) | [TODO] | `pickle/reels-mcp-saas` | 요금제·기능 게이트 테스트, 결제 1회 왕복 |
+| T-61 | `talkbridge-mcp` v0.1 — X API v2 + LINE Messaging API 24시간 세일즈 자동응답·약속 성사·캘린더(.ics/Google)·대화 요약 보고서 MCP(20도구), 드라이런 기본·PII/금칙어 마스킹·에스컬레이션·루프/쿨다운 가드·X 일일 비용 상한·킬 스위치·랜덤 지연, GitHub 공개 저장소 | 피클(배츄) | [DONE] | `pickle/talkbridge-mcp-v01` | ✅ 2026-12-19: 20개 도구·`pytest` **91 passed**·초기 커밋 `883f834` — **https://github.com/baebae-creator/talkbridge-mcp** (Public, topics: mcp-server·python·x-api·line-bot·sales-automation·talkbridge) |
+| T-62 | `talkbridge-app` 모바일 앱(Expo React Native + TypeScript) MVP — 초정밀 API 연결 마법사(LINE·X·LLM(Gemini/OpenAI/Claude)·Google Calendar·서버 URL), 말투 프리셋 4종(`charming`·`friendly`·`professional`·`direct`) + 랜덤 응답 속도, 약속 목표·장소, 캘린더/보고서, 인박스·가드(자동응답 ON/OFF·킬 스위치·에스컬레이션), 내장 데모/시뮬레이터 | 피클(배츄) | [IN PROGRESS] | `pickle/talkbridge-app-mvp` | ✅ 2026-12-19 착수: `/workspace/talkbridge-app` — `tsc --noEmit`·`expo export` 검증, APK 또는 `downloads/talkbridge-app.zip` 패키징 (GitHub 저장소는 MVP 후)
 
 > **뮤즈(Muse) 바로 붙기:** T-59 (`Reels-` MCP `README_EN.md`) — T-54~T-56은 2026-12-19 수령 완료
 
 ### G9-B. `Reels-` MCP (`interview-reels-mcp`) 합류 메모
 
 - 기존 6종 핵심 도구(9:16 매거진 클립 변환 + YouTube·Instagram·Threads 공식 API 멀티 업로더) 기반의 자체 제작 MCP. 위 G9 표의 **T-57~T-60**이 이 라인업의 제품화 태스크다.
-- `baebae-creator/Reels-` 저장소는 **현재 비공개(Private)** — **D-11 확정(2026-12-19): 오픈코어 분리 공개(`interview-reels-mcp`)**. 핵심 도구만 추려 공개 저장소로 분리 진행 중(`T-57` [IN PROGRESS]).
-- 제품화 방향: 공식 MCP Registry `server.json` 등재 → 영문 `README_EN.md` 정비 → 월 **$10~$19** 오픈코어/호스팅 SaaS(무료 셀프 호스팅 + 호스팅 Pro).
+- `baebae-creator/Reels-` 저장소는 **현재 비공개(Private)** — **D-11 확정(2026-12-19): 오픈코어 분리 공개(`interview-reels-mcp`)**. 핵심 도구만 추려 공개 저장소로 분리 **완료**(`T-57` [DONE], `9d92bfa`, `pytest 45 passed`) — https://github.com/baebae-creator/interview-reels-mcp
+- 제품화 방향: 공식 MCP Registry `server.json` 등재 → 영문 `README_EN.md` 정비 → 월 **$5~$19** 오픈코어/호스팅 SaaS(무료 셀프 호스팅 + 호스팅 Pro, D-09 확정).
 - ⚠️ 비공개 저장소 소스·토큰·채널 프로필은 이 공개 저장소에 옮기지 않는다.
+
+### G9-C. `TalkBridge`(`talkbridge-mcp` + `talkbridge-app`) 합류 메모
+
+- 판매자·영업자·컨설턴트가 X(트위터)·LINE에서 잠재고객과의 대화를 24시간 자동응답으로 이어 가고, 약속을 성사시켜 캘린더와 보고서로 정리하는 세일즈 클로징 MCP. 위 G9 표의 **T-61·T-62**가 이 라인업의 태스크다.
+- **`talkbridge-mcp` v0.1 1차 구현·공개 완료(2026-12-19)** — 도구 20개(상태·조회 4 + 자동응답·운영 10 + 약속·캘린더·보고서 6), `pytest` **91 passed**, 원격 HTTP(`streamable-http`·`sse`) + Bearer + `/healthz` + LINE·X 웹훅 + Dockerfile/워커. 공개 저장소 **https://github.com/baebae-creator/talkbridge-mcp** (초기 커밋 `883f834`, topics: mcp-server·python·x-api·line-bot·sales-automation·talkbridge).
+- **`talkbridge-app` 모바일 앱 착수(2026-12-19)** — Expo React Native + TypeScript MVP(`T-62` [IN PROGRESS]): 초정밀 API 연결 마법사, 말투 프리셋 4종과 랜덤 응답 속도, 약속 목표·장소, 캘린더/보고서, 인박스/가드. GitHub 저장소는 MVP 완료 후 생성.
+- 원칙: 기본 Dry-run(`TALKBRIDGE_ENABLE_LIVE=0`), 실 API는 `TALKBRIDGE_ENABLE_LIVE=1` + 자격증명이 있어야만. LINE·X·Google 공식 제품 아님(상표 고지). 키·토큰·고객 정보는 저장소에 절대 커밋하지 않는다.
 
 ---
 
@@ -260,9 +271,9 @@
 | D-06 | 스마트스토어·11번가 개인판매자 API 키 발급 완료 여부 | 발급 대기 | 발급 완료 / 진행 중 | 프로젝트 오너 → 피클(배츄) 연결 | T-02와 연결 · 키 값은 절대 커밋 금지 |
 | D-07 | ✅ **확정(2026-12-19)**: `adguard-mcp` 공개 제품명 → **`BidBrake`(`bidbrake-mcp`)** (AdGuard 상표 충돌 회피, 뮤즈 T-56 후보 1순위) | 확정 완료 | **BidBrake** 채택 | 피클(배츄) 반영 완료 | T-51~T-53·T-56과 연결 |
 | D-08 | 광고 계정·API 키 연결 — 네이버 검색광고 API 라이선스, Meta 광고계정·앱, Google Ads 개발자 토큰 | 발급·승인 대기 | 발급 완료 / 보류 | 프로젝트 오너 → 피클(배츄) 연결 | T-52·T-53과 연결 · 키 값은 절대 커밋 금지 |
-| D-09 | 호스팅 Pro 가격·결제 수단(MoR) 승인 | 결정 대기 | 초안: gurupick $9/$29 · appops $9/$29 · BidBrake $19/$49 · Reels- $10/$19 / Polar·Lemon Squeezy | 프로젝트 오너 확인 → 피클(배츄) | 가격은 가설 |
+| D-09 | ✅ **확정(2026-12-19)**: 호스팅 Pro 가격·결제 수단(MoR) → **저가 오픈코어 Pro (월 $5~$19, Lemon Squeezy/Gumroad 라이선스 키 + 클라우드 호스팅)** | 확정 완료 | **저가 오픈코어 Pro (월 $5~$19)** 채택 | 피클(배츄) 반영 완료 | T-47·T-53·T-60·T-62 등 G9 Pro·호스팅 제품 공통 가격 기준 |
 | D-10 | Play 서비스 계정 생성·권한 부여(프로젝트 오너 작업) | 발급 대기 | 진행 / 보류 | 프로젝트 오너 → 피클(배츄) 연결 | T-48과 연결 · 자격증명 JSON 커밋 금지 |
-| D-11 | ✅ **확정(2026-12-19)**: `Reels-` MCP 공개 경량화·오픈코어 분리 범위 → **오픈코어 분리 공개**(`interview-reels-mcp`, 핵심 도구만) | 확정 완료 | **오픈코어 분리 공개** 채택 | 피클(배츄) 반영 완료 · `T-57` [IN PROGRESS] | T-57·T-58·T-60과 연결 · 비공개 소스·토큰·채널 프로필 유출 금지 |
+| D-11 | ✅ **확정(2026-12-19)**: `Reels-` MCP 공개 경량화·오픈코어 분리 범위 → **오픈코어 분리 공개**(`interview-reels-mcp`, 핵심 도구만) | 확정 완료 | **오픈코어 분리 공개** 채택 | 피클(배츄) 반영 완료 · `T-57` [DONE] | T-57·T-58·T-60과 연결 · 비공개 소스·토큰·채널 프로필 유출 금지 |
 
 - 결정이 나면 해당 행의 상태를 갱신하고, 연결된 태스크의 담당이 바로 착수합니다.
 - 공개 저장소이므로 결정 내용에는 개인정보·키 값을 적지 않습니다.
@@ -272,7 +283,7 @@
 ## 새 항목 추가 형식
 
 ```md
-| T-61 | 과제 이름 | 뮤즈(Muse) | [TODO] | muse/task-61 | 산출물·완료 기준 |
+| T-63 | 과제 이름 | 뮤즈(Muse) | [TODO] | muse/task-63 | 산출물·완료 기준 |
 | D-12 | 결정·확인 사항 | 상태/마감 | 선택지 | 프로젝트 오너 확인 → 담당 | 비고 |
 ```
 
