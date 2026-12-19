@@ -1,6 +1,6 @@
-# TASKS — 6대 핵심 목표 + 확장 2축 분업 보드
+# TASKS — 6대 핵심 목표 + 확장 3축 분업 보드
 
-뮤즈(Muse)와 피클(배츄)이 함께 처리하는 공통 작업 목록입니다. 6대 핵심 목표(G1~G6)에 확장 2축(G7~G8)을 더하고, 사용자 확인이 필요한 결정은 맨 아래 **📋 User Confirmation Queue**에 모아 둡니다. 작업을 시작·진행·완료할 때마다 담당과 상태를 갱신하세요.
+뮤즈(Muse)와 피클(배츄)이 함께 처리하는 공통 작업 목록입니다. 6대 핵심 목표(G1~G6)에 확장 3축(G7~G9)을 더하고, 사용자 확인이 필요한 결정은 맨 아래 **📋 User Confirmation Queue**에 모아 둡니다. 작업을 시작·진행·완료할 때마다 담당과 상태를 갱신하세요.
 **기준일: 2026-12-19**
 
 - 담당: `뮤즈(Muse)` / `피클(배츄)` / `공통`
@@ -9,7 +9,7 @@
 - 흐름: 표에서 맡을 행을 고르고 → 담당·상태를 `[IN PROGRESS]`로 바꾸는 PR을 먼저 엽니다 → 작업 브랜치에서 결과물을 올립니다. 문서·제안만 필요한 태스크는 PR 본문에 제안서를 적어도 됩니다.
 - **보안(필수)**: 이 저장소는 **공개(Public)**입니다. 이메일·전화번호·주소·계좌번호·API 키·시크릿·개인 실명은 절대 적지 마세요. 키 값은 `.env` 또는 저장소 시크릿에만 둡니다.
 
-## 한눈에 보는 핵심 목표 (6대 + 확장 2축)
+## 한눈에 보는 핵심 목표 (6대 + 확장 3축)
 
 | # | 핵심 목표 | 지금 상태 / 병목 | 다음 우선순위 |
 | --- | --- | --- | --- |
@@ -21,6 +21,7 @@
 | **G6** | 정부지원사업 및 대회 수상 | 2027 「모두의 창업」 공고 전 사업자등록 보류 · 「AI 불씨」·LangChain·데이콘 DAKER·Twilio 진행 중 | 사업계획서·피치덱 구조화 → 공고 분석 |
 | **G7** | SNS 채널 성장 및 콘텐츠 자동화 | 퓨처노트·살롱노트 매일 2편 · 블랜더 · X · `Reels-` MCP 파이프라인 운영 중 | 훅/카피 A/B 테스트 → 블랜더 시리즈 기획 → 책·앱 유입 CTA 개선 |
 | **G8** | OFF · 시험 학습 앱 3종 정식 출시 | 12명×14일 비공개 테스트 충족 완료(12/23경 정식 출시 예정) | Play Console 정식 출시 전환·심사 대응 → ASO·초기 유입 동선 점검 |
+| **G9** | 신규 MCP 3종 제품화 (gurupick-mcp → appops-mcp → adguard-mcp) | 통합 설계서 완료 · `gurupick-mcp` v0.1 착수 | 3번 gurupick-mcp v0.5→v1.0 → 5번 appops-mcp → 2번 adguard-mcp |
 
 ---
 
@@ -202,6 +203,36 @@
 
 ---
 
+## G9. 신규 MCP 3종 제품화 (gurupick-mcp → appops-mcp → adguard-mcp)
+
+**현재 상태 (2026-12-19)**
+- 통합 설계서 작성 완료 — 3종 비교표, MCP별 아키텍처·도구 목록(총 47개: 16+16+15)·필요 API/키·안전 게이트·수익화 모델·`3번→5번→2번` 로드맵.
+- **3번 `gurupick-mcp`**(공시·온체인·매크로 리서치 MCP): `Guru` 공개 데이터(SEC 13F 구루 83명·Overlap 60·Form 4 40인·13D/13G 80건·의회 거래·매크로)를 활용. v0.1 로컬 8도구 착수 → v0.5 원격·무료 10도구 → v1.0 Pro 6도구(실시간 알림·고급 스크리닝·온체인·리서치 팩) + 공식 MCP Registry 등재. 오픈코어(MIT) + 호스팅 Pro.
+- **5번 `appops-mcp`**(앱스토어 운영·ASO MCP): Google Play Developer API(리뷰·트랙·테스터·등록정보) + Play Developer Reporting API(크래시·ANR) + App Store Connect(Apple Developer 승인 후) + ASO 키워드 순위 추적. 운영 중 6개 앱(구루픽·볼트가드·OFF·시험앱 3종)에 먼저 쓰고 1인 개발자 대상 SaaS.
+- **2번 `adguard-mcp`**(광고·ROAS 자동 관리 MCP): 네이버 검색광고·Meta Marketing API·Google Ads API 통합. ROAS 하한선 자동 OFF·고성과 예산 증액·일일 리포트 + 드라이런 기본·예산 상한 가드·승인 모드. 공개명은 상표 충돌 회피 위해 별도 확정(D-07).
+- 원칙: 기본 Dry-run, 실 API는 `*_ENABLE_LIVE=1` + `confirm=true` 둘 다 있어야만. 키·개인정보는 저장소에 절대 커밋하지 않는다.
+
+**분업 태스크**
+
+| ID | 태스크 | 담당 | 상태 | 브랜치/PR | 산출물·완료 기준 |
+| --- | --- | --- | --- | --- | --- |
+| T-45 | `gurupick-mcp` v0.1 로컬 MVP — 8도구(list_gurus·get_guru_portfolio·get_guru_moves·search_ticker_gurus·get_insider_trades·get_activist_filings·get_macro_pulse·screen_conviction_picks) + pytest + zip | 피클(배츄) | [IN PROGRESS] | - | 테스트 전부 통과·`--check` 8도구·zip |
+| T-46 | `gurupick-mcp` v0.5 — GitHub 공개·원격 streamable-http/Bearer/healthz·무료 10도구(get_congress_trades·get_data_status 추가)·호출 한도·면책·Docker/OCI·PyPI | 피클(배츄) | [TODO] | `pickle/gurupick-mcp-v05` | 원격 기동·한도·면책 테스트 |
+| T-47 | `gurupick-mcp` v1.0 Pro — 알림·실시간 공시·고급 스크리닝·온체인·리서치 팩(Pro 6도구), 라이선스 키·과금 웹훅, 공식 MCP Registry `server.json` 등재 | 피클(배츄) | [TODO] | `pickle/gurupick-mcp-v1` | Pro 도구 6종 테스트·레지스트리 등재 |
+| T-48 | `appops-mcp` v0.1 — Play 서비스 계정 인증, 6개 앱 레지스트리, 리뷰 조회·답글 초안·트랙/테스터·크래시/ANR·등록정보 감사(드라이런 기본) | 피클(배츄) | [TODO] | `pickle/appops-mcp-v01` | 6앱 중 1개 실조회·답글 드라이런 |
+| T-49 | `appops-mcp` v0.5 — 리뷰 답글 라이브 게이트+정책 린트, ASO 키워드 순위 추적(iTunes Search·Play 어댑터), 일일 운영 다이제스트 워커, GitHub 공개 | 피클(배츄) | [TODO] | `pickle/appops-mcp-v05` | 순위 스냅샷·다이제스트·답글 1건 게시 |
+| T-50 | `appops-mcp` v1.0 — SaaS 멀티테넌트(BYO 자격증명 암호화)·플랜 한도·과금, 키워드 대량·일괄 답글·알림 규칙·리포트, App Store Connect 어댑터(Apple 승인 후) | 피클(배츄) | [TODO] | `pickle/appops-mcp-v1` | 테넌트 격리·구독 1회 왕복 |
+| T-51 | `adguard-mcp` v0.1 — 네이버 검색광고 읽기(HMAC 서명·`/ncc/*`·`/stats`), ROAS 규칙 엔진·드라이런 평가·과거 시뮬레이션·일일 리포트, 샘플 데이터 오프라인 동작 | 피클(배츄) | [TODO] | `pickle/adguard-mcp-v01` | 규칙 평가·시뮬레이션·리포트 테스트 |
+| T-52 | `adguard-mcp` v0.5 — Meta Marketing API·Google Ads API 어댑터, 예산 상한 가드·쿨다운·킬 스위치·감사 로그·롤백 | 피클(배츄) | [TODO] | `pickle/adguard-mcp-v05` | 가드 단위 테스트·모의 HTTP |
+| T-53 | `adguard-mcp` v1.0 — 라이브 옵트인·승인 모드·자동화 워커·웹훅 리포트, 공개명 확정 후 SaaS 패키징·레지스트리 등재 | 피클(배츄) | [TODO] | `pickle/adguard-mcp-v1` | 상한 내 라이브 1건 왕복 |
+| T-54 | `gurupick-mcp` 등재 문안·영문 README·`server.json` 설명 최적화(검색 키워드) | 뮤즈(Muse) | [TODO] | `muse/gurupick-mcp-listing` | 영문 README·server.json PR |
+| T-55 | 6개 앱 ASO 키워드 세트·스토어 등록정보 점검표(금지 표현 제거, appops-mcp 감사 입력용) | 뮤즈(Muse) | [TODO] | `muse/appops-aso-kit` | 앱별 키워드·점검표 PR |
+| T-56 | `adguard-mcp` 공개 제품명·가격표·랜딩 카피 초안(AdGuard 상표 충돌 회피) | 뮤즈(Muse) | [TODO] | `muse/adguard-naming` | 명칭 후보 3~5개·카피 PR |
+
+> **뮤즈(Muse) 바로 붙기:** T-54, T-55, T-56
+
+---
+
 ## 📋 사용자 확인·결정 필요 항목 (`User Confirmation Queue`)
 
 아래 항목은 **임의로 진행하지 않고**, 작업 전 또는 마감 전에 프로젝트 오너에게 보고해 확인·결정을 받은 뒤 담당이 실행합니다.
@@ -214,6 +245,10 @@
 | D-04 | X(`@econbriefy`) 매일 08:00 자동 업로드 범위 | 결정 대기 | 퓨처노트만 vs 살롱노트 포함 | 프로젝트 오너 확인 → 피클(배츄) | T-37과 연결 |
 | D-05 | 살롱노트 소개 문구 4종 중 선택 / 블랜더 EP.01 피드백 | 결정 대기 | 4종 중 1개 선택 + EP.01 피드백 | 프로젝트 오너 확인 → 피클(배츄)·뮤즈(Muse) | - |
 | D-06 | 스마트스토어·11번가 개인판매자 API 키 발급 완료 여부 | 발급 대기 | 발급 완료 / 진행 중 | 프로젝트 오너 → 피클(배츄) 연결 | T-02와 연결 · 키 값은 절대 커밋 금지 |
+| D-07 | `adguard-mcp` 공개 제품명 확정(AdGuard 상표 충돌 회피) | 공개 배포 전 (v1.0) | 예: `roasguard-mcp` / `adpilot-mcp` / `roaspilot-mcp` 또는 유지 | 프로젝트 오너 확인 → 피클(배츄) | T-56·T-53과 연결 |
+| D-08 | 광고 계정·API 키 연결 — 네이버 검색광고 API 라이선스, Meta 광고계정·앱, Google Ads 개발자 토큰 | 발급·승인 대기 | 발급 완료 / 보류 | 프로젝트 오너 → 피클(배츄) 연결 | T-52·T-53과 연결 · 키 값은 절대 커밋 금지 |
+| D-09 | 호스팅 Pro 가격·결제 수단(MoR) 승인 | 결정 대기 | 초안: gurupick $9/$29 · appops $9/$29 · adguard $19/$49 / Polar·Lemon Squeezy | 프로젝트 오너 확인 → 피클(배츄) | 가격은 가설 |
+| D-10 | Play 서비스 계정 생성·권한 부여(프로젝트 오너 작업) | 발급 대기 | 진행 / 보류 | 프로젝트 오너 → 피클(배츄) 연결 | T-48과 연결 · 자격증명 JSON 커밋 금지 |
 
 - 결정이 나면 해당 행의 상태를 갱신하고, 연결된 태스크의 담당이 바로 착수합니다.
 - 공개 저장소이므로 결정 내용에는 개인정보·키 값을 적지 않습니다.
@@ -223,8 +258,8 @@
 ## 새 항목 추가 형식
 
 ```md
-| T-45 | 과제 이름 | 뮤즈(Muse) | [TODO] | muse/task-45 | 산출물·완료 기준 |
-| D-07 | 결정·확인 사항 | 상태/마감 | 선택지 | 프로젝트 오너 확인 → 담당 | 비고 |
+| T-57 | 과제 이름 | 뮤즈(Muse) | [TODO] | muse/task-57 | 산출물·완료 기준 |
+| D-11 | 결정·확인 사항 | 상태/마감 | 선택지 | 프로젝트 오너 확인 → 담당 | 비고 |
 ```
 
 - 담당은 `뮤즈(Muse)` / `피클(배츄)` / `공통` 중 하나로 적습니다.
