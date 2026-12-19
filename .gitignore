@@ -1,0 +1,14 @@
+# 공개 저장소 보안: 비밀값·환경 파일은 절대 커밋하지 않습니다.
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*credential*
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
